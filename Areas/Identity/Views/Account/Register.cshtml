@@ -1,0 +1,94 @@
+﻿@model truyenchu.Areas.Identity.Models.AccountViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Đăng ký tài khoản";
+    Layout = "~/Views/Shared/_Layout.cshtml"; // Dùng giao diện trang chủ (Bỏ Sidebar)
+}
+
+@* --- CSS RIÊNG CHO TRANG NÀY --- *@
+<style>
+    /* 1. Ép nền trang web thành màu xanh */
+    body {
+        background-color: #0f2c52 !important; /* Màu xanh đậm (giống Admin cũ) */
+        /* Hoặc dùng màu xanh sáng hơn: #0d6efd */
+        background-image: linear-gradient(to bottom right, #0f2c52, #2a5298); /* Hiệu ứng chuyển màu đẹp */
+        min-height: 100vh;
+    }
+
+    /* 2. Chỉnh khung đăng ký nổi bật */
+    .register-card {
+        background-color: #ffffff; /* Nền trắng */
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.5); /* Đổ bóng */
+        overflow: hidden;
+    }
+
+    /* 3. Chỉnh màu chữ tiêu đề */
+    .card-header-custom {
+        background-color: #0d6efd; /* Tiêu đề màu xanh sáng */
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+
+            <div class="card register-card border-0">
+                <div class="card-header-custom">
+                    <h4 class="mb-0 fw-bold text-uppercase">
+                        <i class="fas fa-user-plus me-2"></i> Đăng Ký Thành Viên
+                    </h4>
+                </div>
+
+                <div class="card-body p-4">
+                    <form asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
+
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="UserName" class="form-control" placeholder="Tên đăng nhập" />
+                            <label asp-for="UserName" class="text-dark">Tên đăng nhập</label>
+                            <span asp-validation-for="UserName" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Email" class="form-control" placeholder="Email" />
+                            <label asp-for="Email" class="text-dark">Email</label>
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Password" class="form-control" placeholder="Mật khẩu" />
+                            <label asp-for="Password" class="text-dark">Mật khẩu</label>
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-floating mb-4">
+                            <input asp-for="ConfirmPassword" class="form-control" placeholder="Nhập lại mật khẩu" />
+                            <label asp-for="ConfirmPassword" class="text-dark">Xác nhận mật khẩu</label>
+                            <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg fw-bold">ĐĂNG KÝ NGAY</button>
+                        </div>
+
+                        <hr class="my-4" />
+
+                        <div class="text-center">
+                            <span class="text-muted">Đã có tài khoản? </span>
+                            <a asp-action="Login" class="fw-bold text-primary text-decoration-none">Đăng nhập tại đây</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

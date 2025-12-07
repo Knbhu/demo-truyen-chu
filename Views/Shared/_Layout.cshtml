@@ -1,4 +1,8 @@
-﻿@inject truyenchu.Data.AppDbContext dbContext
+﻿@using Microsoft.AspNetCore.Identity
+@using truyenchu.Models
+@inject SignInManager<AppUser> SignInManager
+@inject UserManager<AppUser> UserManager
+@inject truyenchu.Data.AppDbContext dbContext
 @{
     var categories  = dbContext.Categories.ToList();
     var breadcrumbs = ViewBag.breadcrumbs as List<BreadCrumbModel>;
@@ -78,6 +82,51 @@
                     </ul>
                     @* Tìm kiếm *@
                     <partial name="_SearchStoryPartial" />
+            <ul class="navbar-nav ms-2 align-items-center">
+                @* <-- ms-2 để căn chỉnh và căn lề phải *@
+                @if (SignInManager.IsSignedIn(User))
+                {
+                    // 1. Nút Admin (Chỉ hiện nếu có quyền Admin hoặc SuperAdmin)
+                    @if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
+                    {
+                        <li class="nav-item">
+                            <a class="btn btn-danger btn-sm text-white fw-bold me-2" asp-area="Admin" asp-controller="Admin" asp-action="Index">
+                                <i class="fas fa-cogs"></i> Quản Trị
+                            </a>
+                        </li>
+                    }
+
+                    // 2. Menu Người dùng (Dropdown)
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-dark fw-bold" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-user-circle"></i> Chào @UserManager.GetUserName(User)
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" asp-area="Identity" asp-controller="Manage" asp-action="Index" title="Quản lý tài khoản">
+                                    Hồ sơ cá nhân
+                                </a>
+                            </li>
+                            <li>
+                                <form class="dropdown-item p-0" asp-area="Identity" asp-controller="Account" asp-action="LogOff" method="post">
+                                    <button type="submit" class="btn btn-link text-dark w-100 text-start ps-3" style="text-decoration: none;">Thoát</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </li>
+                }
+                else
+                {
+                    // 1. Nút Đăng ký
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="Identity" asp-controller="Account" asp-action="Register">Đăng ký</a>
+                    </li>
+                    // 2. Nút Đăng nhập
+                    <li class="nav-item ms-2">
+                        <a class="btn btn-primary btn-sm px-3" asp-area="Identity" asp-controller="Account" asp-action="Login">Đăng nhập</a>
+                    </li>
+                }
+            </ul>
                 </div>
             </div>
         </nav>
@@ -118,15 +167,15 @@
         <div class="container">
             <div class="row justify-content-between align-items-center">
                 <div class="col-md-6">
-                    truyenchu.somee.com - Copyright &copy;2023. 
+                    truyenchu.somee.com. 
                 </div>
                 <div class="col-md-6 text-lg-end">
-                    Design by Tran Quyen Sinh <br>
+                   Đọc Truyện full tại TruyenChu <br>
                     <div class="mb-2"></div>
-                    <a href="https://facebook.com/tranquyensinh" target="_blank">
+                    <a href="https://www.facebook.com/ta.pv.50" target="_blank">
                         <i class="fab fa-facebook-f"></i>
                     </a>   
-                    <a href="malto:vn.quyensinh@gmail.com">
+                    <a href=" mailto:vn.pvtranh2@gmail.com">
                         <i class="fas fa-envelope"></i>
                     </a>
                 </div>
